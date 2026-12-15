@@ -1,0 +1,18 @@
+{
+  "name": "lyftr-ai",
+  "private": true,
+  "version": "1.0.0",
+  "packageManager": "pnpm@11.25.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c cyan,green \"pnpm:dev:api\" \"pnpm:dev:web\"",
+    "dev:api": "pnpm --filter @lyftr/api dev",
+    "dev:web": "pnpm --filter @lyftr/web dev",
+    "build": "pnpm --filter @lyftr/api build && pnpm --filter @lyftr/web build",
+    "typecheck": "pnpm --filter @lyftr/api typecheck && pnpm --filter @lyftr/web typecheck",
+    "test": "pnpm --filter @lyftr/api test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
