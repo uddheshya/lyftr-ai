@@ -11,7 +11,7 @@
 
 </div>
 
-Lyftr is an independently built portfolio prototype. It pairs a minimal React chat experience with a typed Node API, OpenAI-compatible model-key failover, short-lived Redis response caching, and an honest demo mode when no provider key is configured.
+Lyftr is an AI-assisted portfolio prototype. It pairs a minimal React chat experience with a typed Node API, OpenAI-compatible model-key failover, short-lived Redis response caching, and an honest demo mode when no provider key is configured.
 
 ## What it demonstrates
 
