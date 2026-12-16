@@ -36,8 +36,10 @@ describe("ModelProvider", () => {
 });
 
 describe("response cache", () => {
-  it("normalizes equivalent prompts before hashing", () => {
-    expect(createCacheKey("model", "  HELLO   world ")).toBe(createCacheKey("model", "hello world"));
+  it("trims outer whitespace without colliding distinct prompt content", () => {
+    expect(createCacheKey("model", "  Hello   world ")).toBe(createCacheKey("model", "Hello   world"));
+    expect(createCacheKey("model", "Hello   world")).not.toBe(createCacheKey("model", "Hello world"));
+    expect(createCacheKey("model", "Hello world")).not.toBe(createCacheKey("model", "hello world"));
     expect(createCacheKey("model-a", "hello world")).not.toBe(createCacheKey("model-b", "hello world"));
   });
 

@@ -43,7 +43,9 @@ export class RedisCache implements ResponseCache {
 
 export function createCacheKey(model: string, message: string): string {
   const digest = createHash("sha256")
-    .update(JSON.stringify({ model, message: message.trim().replace(/\s+/g, " ").toLowerCase() }))
+    // Match the exact prompt sent to the model: case and internal whitespace can
+    // change meaning (especially in code or identifiers), so only trim the edges.
+    .update(JSON.stringify({ model, message: message.trim() }))
     .digest("hex");
   return `lyftr:chat:${digest}`;
 }
